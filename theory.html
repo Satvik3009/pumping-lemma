@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pumping Lemma — Theory</title>
+<link rel="stylesheet" href="theory.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="theory.html">Pumping <span>Lemma</span></a>
+  <div class="nav-links">
+    <a class="nav-link active" href="theory.html">Theory</a>
+    <a class="nav-link" href="demo.html">Demonstration</a>
+  </div>
+  <button class="theme-btn" id="tbtn" onclick="toggleTheme()" title="Toggle theme"><img id="theme-img" src="images/night-mode.png" alt="Toggle theme"></button>
+</nav>
+
+<div class="hero">
+  <div class="hero-eye">Formal Language Theory</div>
+  <h1>The Pumping Lemma<br>for Regular Languages</h1>
+  <p class="hero-sub">A fundamental tool for proving that certain languages cannot be recognised by any finite automaton.</p>
+  <a class="cta-btn" href="demo.html">Open Demonstration Tool &nbsp;→</a>
+</div>
+
+<div class="t-wrap">
+
+  <!-- Theorem -->
+  <div class="card">
+    <div class="sec-lbl">The Theorem</div>
+    <h2>Formal Statement</h2>
+    <div class="thm-stmt">
+      If L is a regular language, then there exists an integer p &ge; 1 (the <em>pumping length</em>) such that every string s &isin; L with |s| &ge; p can be written as s = xyz satisfying all three conditions:
+    </div>
+    <div class="conds">
+      <div class="cond-card">
+        <div class="cond-num cn1">1</div>
+        <div class="cond-txt"><strong>|y| &ge; 1</strong><br>The middle portion y must be non-empty — there is always something to pump.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-num cn2">2</div>
+        <div class="cond-txt"><strong>|xy| &le; p</strong><br>Both x and y together fit within the first p characters of s.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-num cn3">3</div>
+        <div class="cond-txt"><strong>&forall;i &ge; 0 : xy<sup>i</sup>z &isin; L</strong><br>Repeating y any number of times (even 0) keeps the string in L.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intuition -->
+  <div class="sec-lbl">Why It Works</div>
+  <div class="igrid">
+    <div class="icard">
+      <div class="icard-icon">⚙️</div>
+      <h3>Finite states, infinite strings</h3>
+      <p>A DFA has a fixed number of states. Any string long enough must force the machine to revisit a state — creating a loop.</p>
+    </div>
+    <div class="icard">
+      <div class="icard-icon">🔁</div>
+      <h3>The loop is y</h3>
+      <p>The characters read while traversing the repeated state form y. Pumping means going around that loop more (or fewer) times.</p>
+    </div>
+    <div class="icard">
+      <div class="icard-icon">✂️</div>
+      <h3>Disproving regularity</h3>
+      <p>If you can show pumping always breaks membership for some language, that language has no DFA — it is not regular.</p>
+    </div>
+  </div>
+
+  <!-- Worked Example -->
+  <div class="card">
+    <div class="sec-lbl">Worked Example</div>
+    <h2>Proving L = a<sup>n</sup>b<sup>n</sup> is not regular</h2>
+    <p class="ex-lang">L = { a<sup>n</sup>b<sup>n</sup> | n &ge; 1 } &nbsp;=&nbsp; { ab, aabb, aaabbb, &hellip; }</p>
+
+    <div class="step">
+      <div class="snum">1</div>
+      <div class="sbody">
+        <div class="stitle">Assume L is regular</div>
+        <div class="sdesc">By the pumping lemma, a pumping length <code>p</code> exists. We will derive a contradiction.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="snum">2</div>
+      <div class="sbody">
+        <div class="stitle">Choose a strategic string</div>
+        <div class="sdesc">Pick <code>s = a<sup>p</sup>b<sup>p</sup></code>. Clearly s &isin; L and |s| = 2p &ge; p. ✓</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="snum">3</div>
+      <div class="sbody">
+        <div class="stitle">Analyse every valid decomposition s = xyz</div>
+        <div class="sdesc">Since |xy| &le; p and the first p characters are all a's, y must consist <em>entirely</em> of a's. Say |y| = k where 1 &le; k &le; p.</div>
+        <div class="ex-dv" id="ex-dv"></div>
+        <div class="ex-leg" id="ex-leg"></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="snum">4</div>
+      <div class="sbody">
+        <div class="stitle">Pump and check membership</div>
+        <div class="sdesc" style="margin-bottom:10px;">xy<sup>i</sup>z = a<sup>p+(i-1)k</sup>b<sup>p</sup>. The a-count changes but b-count stays fixed — they can only match when k = 0, which is forbidden by condition 1.</div>
+        <table class="ptable" id="ex-table"></table>
+      </div>
+    </div>
+
+    <hr class="step-hr">
+
+    <div class="step">
+      <div class="snum">5</div>
+      <div class="sbody">
+        <div class="stitle">Contradiction → L is not regular</div>
+        <div class="sdesc">For i = 0: xz has p&minus;k a's but p b's. Since k &ge; 1, counts differ, so xz &notin; L. This contradicts condition 3. Our assumption was wrong — <strong>L is not regular</strong>. ∎</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof Strategy -->
+  <div class="proof-bx">
+    <h3>📋 Standard proof strategy for non-regularity</h3>
+    <p>
+      (1) Assume L is regular, so a pumping length <code>p</code> exists.<br>
+      (2) Choose a specific string s &isin; L with |s| &ge; p — pick it to make pumping break.<br>
+      (3) Consider <em>all</em> valid decompositions s = xyz (|xy| &le; p, |y| &ge; 1).<br>
+      (4) For each decomposition find an i such that xy<sup>i</sup>z &notin; L.<br>
+      (5) This violates condition 3 — so L cannot be regular.
+    </p>
+  </div>
+
+  <!-- Common Examples -->
+  <div class="sec-lbl">Common Examples</div>
+  <div class="ugrid">
+    <div class="ucard"><div class="utag utok">Regular</div><h3>a*b*</h3><p>Any valid y pumps within the a-block or b-block — always stays in L.</p></div>
+    <div class="ucard"><div class="utag utok">Regular</div><h3>(ab)*</h3><p>y must be "ab" — pumping adds more ab pairs, which are always in L.</p></div>
+    <div class="ucard"><div class="utag utng">Not regular</div><h3>a<sup>n</sup>b<sup>n</sup></h3><p>y falls entirely in the a-prefix. Pumping shifts the a/b balance — the count always breaks.</p></div>
+    <div class="ucard"><div class="utag utng">Not regular</div><h3>Palindromes</h3><p>Pumping one end breaks the mirror symmetry. No DFA can maintain symmetric structure.</p></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-sec">
+    <h2>Try it interactively</h2>
+    <p>Adjust the pumping length, pick a decomposition, and watch the pumped strings update live.</p>
+    <a class="cta-btn" href="demo.html">Open Demonstration Tool &nbsp;→</a>
+  </div>
+
+</div>
+
+<script src="theory.js"></script>
+</body>
+</html>

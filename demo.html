@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pumping Lemma — Demonstration</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="theory.html">Pumping <span>Lemma</span></a>
+  <div class="nav-links">
+    <a class="nav-link" href="theory.html">Theory</a>
+    <a class="nav-link active" href="demo.html">Demonstration</a>
+  </div>
+  <button class="theme-btn" id="tbtn" onclick="toggleTheme()" title="Toggle theme"><img id="theme-img" src="images/night-mode.png" alt="Toggle theme"></button>
+</nav>
+
+<div class="d-wrap">
+
+  <div class="d-head">
+    <h1>Demonstration Tool</h1>
+    <p>Interactive pumping lemma explorer for regular languages</p>
+  </div>
+
+  <div class="dcard" style="border-left:3px solid var(--border2);padding:.9rem 1.25rem;margin-bottom:1.5rem;font-size:.875rem;font-style:italic;color:var(--text2);">
+    For any regular L and pumping length p, every s &isin; L with |s| &ge; p can be written s = xyz where |y| &ge; 1, |xy| &le; p, and xy<sup>i</sup>z &isin; L for all i &ge; 0.
+  </div>
+
+  <!-- Language + P -->
+  <div class="dcard">
+    <div class="ctitle">Language &amp; Parameters</div>
+    <div class="row" style="margin-bottom:12px;">
+      <div class="field" style="flex:2;min-width:200px;">
+        <label for="lang-sel">Select language</label>
+        <select id="lang-sel" onchange="onLC()">
+          <option value="0">L₁ = a*b*  (regular)</option>
+          <option value="1">L₂ = (ab)*  (regular)</option>
+          <option value="2">L₃ = binary strings ending in 1  (regular)</option>
+          <option value="3">L₄ = aⁿbⁿ  — not regular</option>
+          <option value="4">L₅ = palindromes over {a,b}  — not regular</option>
+        </select>
+      </div>
+      <div class="field" style="min-width:155px;">
+        <label>Pumping length p = <span class="pdisplay" id="pval">4</span></label>
+        <input type="range" id="psl" min="2" max="9" value="4" step="1" oninput="onPC()">
+      </div>
+      <div style="padding-bottom:2px;" id="rbadge"></div>
+    </div>
+    <div id="ldesc" style="font-size:.875rem;color:var(--text2);padding:.75rem 1rem;background:var(--surface2);border-radius:8px;border-left:3px solid var(--border2);line-height:1.65;"></div>
+  </div>
+
+  <!-- String -->
+  <div class="dcard">
+    <div class="ctitle">String to Pump</div>
+    <div class="row">
+      <input type="text" id="sinp" placeholder="Type a string…" oninput="onSC()" style="min-width:120px;">
+      <button onclick="genStr()">Generate ↻</button>
+    </div>
+    <div class="err" id="serr"></div>
+  </div>
+
+  <!-- Decomp -->
+  <div class="dcard">
+    <div class="ctitle">Decomposition &nbsp; s = xyz</div>
+    <div class="sgrid" style="margin-bottom:14px;">
+      <div><div class="slbl">x | y split at index <strong id="xval">0</strong></div><input type="range" id="xsl" min="0" max="3" value="0" step="1" oninput="onDC()"></div>
+      <div><div class="slbl">y | z split at index <strong id="yval">2</strong></div><input type="range" id="ysl" min="1" max="4" value="2" step="1" oninput="onDC()"></div>
+    </div>
+    <div id="str-viz"></div>
+    <div class="rleg">
+      <div class="ritem"><div class="rdot dx"></div><span id="xinfo">x = ""</span></div>
+      <div class="ritem"><div class="rdot dy"></div><span id="yinfo">y = ""</span></div>
+      <div class="ritem"><div class="rdot dz"></div><span id="zinfo">z = ""</span></div>
+    </div>
+    <div class="crow" id="crow"></div>
+  </div>
+
+  <!-- Pump results -->
+  <div class="dcard">
+    <div class="ctitle">Pumped Strings xy<sup>i</sup>z</div>
+    <div id="pump-results"></div>
+  </div>
+
+  <!-- Verdict -->
+  <div id="verdict"></div>
+
+</div>
+
+<script src="demo.js"></script>
+</body>
+</html>
